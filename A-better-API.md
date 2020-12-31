@@ -93,22 +93,65 @@ void dispose()
 ```
 without any supposition on which recorders or players really exist.
 
+This procedure is a static function is one of the very few verbs which does not imply an open Recorder.
+
 ### `record()`
 
 - If the Recorder is close, an exception is thrown.
 - If the Recorder is currently doing `open()`, &tau; will await silently the end of opening.
 - If the Recorder is already recording, &tau; will `stop()` it before anything else.
-- &tau; does not take care of the recording permission. It is the App responsibility to check or require the Recording permission. [Permission_handler](https://pub.dev/packages/permission_handler) is probably useful to do that. An exception is thrown on Android if the App does not have the recording permission.
+- &tau; does not take care of the recording permission. It is the App responsibility to check or require the Recording permission. [Permission_handler](https://pub.dev/packages/permission_handler) is probably useful to do that. An exception is thrown on Android if the App does not have the recording permission. 
 
 `record()` has five parameters : 
 
 #### 1. The Codec
 
+We keep the V5 semantic for this parameter : it is still a combination of a File Format and a real codec.
+We will change that, later if it will be better to separate the two notions. Actually I think
+that the current meaning is OK.
+
 #### 2. The input object
+
+On V5, we had several parameters : 
+- audioSource
+- bitRate (but not for PCM)
+- sampleRate (but only for PCM)
+- numChannels
+
+And we certainly would had to introduce new parameters to record from WebRTC for example. It is much more clean to pass
+an object as a `record()` parameter, and create new object classes when we will want to add new possible inputs. It was not very good.
+
+Example : 
+```
+    myRecorder.record
+    (
+        ...
+        from: Microphone(),
+        ...
+    );
+```
 
 #### 3. The output object
 
-#### 4. The reporting frequency
+On V5, we had several parameters : 
+- toFile:
+- toStream:
+
+And we would had to introduce new parameters when we will want to record to the speaker, for example. It was not OK.
+
+Example : 
+```
+    myRecorder.record
+    (
+        ...
+        to: Speaker(),
+        ...
+    );
+
+```
+
+
+#### 4. The reporting intervals
 
 #### 5. The report callback
 
