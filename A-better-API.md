@@ -23,7 +23,7 @@ a Recorder, the App can specify things like _SetAudioFocus(DuckOthers)_ which is
 A third, minor point, with `openAudioSession()` is that this verb returns a Future.
 The application **must not** do anything with his Player or Recorder until this Future is completed.
 Almost **ALL** the App will have to insert some code to handle that.
-It would be much more nice that the App will not have to manage this inconvenient behavior.
+It would be much more smart for the App not having to manage this inconvenient behavior.
 Specially when the `openAudioSession()` is done during `init()` (which is very often the case).
 `init()` cannot await the completions of a Future. 
 
@@ -32,6 +32,19 @@ In Fine (this is latin 😆 ) we (I) think that we must throw away this bad verb
 ---------------------------------
 
 ## FlutterSoundRecorder
+
+### The constructor
+
+Actually, the constructor does nothing. And I think that it is OK like that.
+@bsutton insisted that the constructor must `open()` the Recorder.
+
+I do not agree with him. In Dart there is no `Destructors`. But a Recorder **must** be closed
+when finished with it. It is much more clean to pair `close()` with `open()` and not pair `close()` with a constructor.
+
+Also, much of the time, the constructor is called during a variable initialization.
+I do not like that a variable initialization does much work (like opening a Flutter Channel and
+creating a corresponding object in iOS or Android). It is easier to handle
+exceptions inside a procedure and not in a variable initialization
 
 ---------------------------------
 
