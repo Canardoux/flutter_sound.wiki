@@ -17,12 +17,29 @@ only the last `openAudioSession()` parameters will be kept.  This is bad and we 
 the iOS limitations.
 
 Another point, (always around the concept of Audio Session) is that during `openAudioSession()` of
-a Recorder, the App can specifes things like _SetAudioFocus(DuckOthers)_ which is completely stupid.
+a Recorder, the App can specify things like _SetAudioFocus(DuckOthers)_ which is completely stupid.
 `DuckOthers`, `KeepOthers`, `StopOthers` are for the Player. Not the Recorder.
 
 A third, minor point with `openAudioSession()` is that this verb returns a Future.
-The application must not do anything with his Player or Recorder until this Future is completed.
-Almost **ALL** the App will have to manage insert some code to handle that.
+The application **must not** do anything with his Player or Recorder until this Future is completed.
+Almost **ALL** the App will have to insert some code to handle that.
 It would be much more nice that the App will not have to manage this inconvenient behavior.
+Specially when the `openAudioSession()` is done during `init()` (which is very often the case).
+`init()` cannot await the completions of a Future. 
 
-In Fine (this is latin 😆 ) we (I) think that we must throw away this bad verb (`openAudioSession()`)
+In Fine (this is latin 😆 ) we (I) think that we must throw away this bad verb (`openAudioSession()`).
+
+
+## FlutterSoundRecorder
+
+
+
+## FlutterSoundPlayer
+
+
+
+## FlutterSoundHelper
+
+
+
+## UIWidget
