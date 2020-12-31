@@ -24,8 +24,8 @@ A third, minor point, with `openAudioSession()` is that this verb returns a Futu
 The application **must not** do anything with his Player or Recorder until this Future is completed.
 Almost **ALL** the App will have to insert some code to handle that.
 It would be much more smart for the App not having to manage this inconvenient behavior.
-Specially when the `openAudioSession()` is done during `init()` (which is very often the case).
-`init()` cannot await the completions of a Future. 
+Specially when the `openAudioSession()` is done during `initState()` (which is very often the case).
+`initState()` cannot await the completions of a Future. 
 
 In Fine (this is latin 😆 ) we (I) think that we must throw away this f***ing naughty verb (`openAudioSession()`).
 
@@ -79,6 +79,20 @@ or to clean everything when leaving a Form.
 
 
 ### `closeAllRecorders()`
+
+This verb loops on all the open Recorders and closes them.
+Most of the time, the App has only one recorder, so this verb is not really useful.
+But it can be elegant to do : 
+```
+void dispose
+{
+      FlutterSoundRecorder.closeAllRecorders();
+      FlutterSoundPlayer.closeAllPlayers();
+      super.init();
+}
+```
+without any supposition on which recorders or players really exist.
+
 
 ---------------------------------
 
