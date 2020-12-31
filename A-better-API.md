@@ -100,6 +100,15 @@ without any supposition on which recorders or players really exist.
 - If the Recorder is already recording, &tau; will `stop()` it before anything else.
 - &tau; does not take care of the recording permission. It is the App responsibility to check or require the Recording permission. [Permission_handler](https://pub.dev/packages/permission_handler) is probably useful to do that. An exception is thrown on Android if the App does not have the recording permission.
 
+`record()` has four parameters : 
+
+#### 1. The Codec
+
+#### 2. The input object
+
+#### 3. The output oject
+
+#### 4. The reporting frequency
 
 ---------------------------------
 
