@@ -7,7 +7,7 @@ But some times has passed since the introduction of V5.0.0, and it is now time t
 
 The main point that must be addressed is probably the concept of Audio Session.
 Audio Session in &tau; was a bright idea, ... and finally not a good idea at all 👎 .
-The problem is that iOS does support **ONLY ONE SESSION PER APP**. 
+The major problem is that iOS does support **ONLY ONE SESSION PER APP**. 
 
 Because of that, when the App open several Player, the Audio Session parameters specified in `openAudioSession()`
 overwrites the parameters specified by the previous sessions.
@@ -20,7 +20,7 @@ Another point, (always around the concept of Audio Session) is that during `open
 a Recorder, the App can specify things like _SetAudioFocus(DuckOthers)_ which is completely stupid.
 `DuckOthers`, `KeepOthers`, `StopOthers` are for the Player. Not the Recorder.
 
-A third, minor point with `openAudioSession()` is that this verb returns a Future.
+A third, minor point, with `openAudioSession()` is that this verb returns a Future.
 The application **must not** do anything with his Player or Recorder until this Future is completed.
 Almost **ALL** the App will have to insert some code to handle that.
 It would be much more nice that the App will not have to manage this inconvenient behavior.
@@ -29,17 +29,18 @@ Specially when the `openAudioSession()` is done during `init()` (which is very o
 
 In Fine (this is latin 😆 ) we (I) think that we must throw away this bad verb (`openAudioSession()`).
 
+---------------------------------
 
 ## FlutterSoundRecorder
 
-
+---------------------------------
 
 ## FlutterSoundPlayer
 
-
+---------------------------------
 
 ## FlutterSoundHelper
 
-
+-----------------------------------
 
 ## UIWidget
