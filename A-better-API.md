@@ -44,7 +44,27 @@ when finished with it. It is much more clean to pair `close()` with `open()` and
 Also, much of the time, the constructor is called during a variable initialization.
 I do not like that a variable initialization does much work (like opening a Flutter Channel and
 creating a corresponding object in iOS or Android). It is easier to handle
-exceptions inside a procedure and not in a variable initialization
+exceptions inside a procedure and not in a variable initialization.
+
+And if an App wants to create and open a Recorder, because `open()` does not return a future, it can now do something very simple : 
+```
+     myRecorder = FlutterSoundRecorder().open();
+```
+
+### `open()` and `close()`
+
+`open()` returns the Recorder itself. So, it is convenient for the App to do cascading : 
+```
+     myRecorder = FlutterSoundRecorder().open();
+     ...
+     ...
+     myRecorder.close();
+```
+
+
+
+
+### `closeAllRecorders()`
 
 ---------------------------------
 
