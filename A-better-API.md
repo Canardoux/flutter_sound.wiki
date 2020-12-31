@@ -84,7 +84,7 @@ This verb loops on all the open Recorders and closes them.
 Most of the time, the App has only one recorder, so this verb is not really useful.
 But it can be elegant to do : 
 ```
-void dispose
+void dispose()
 {
       FlutterSoundRecorder.closeAllRecorders();
       FlutterSoundPlayer.closeAllPlayers();
@@ -92,6 +92,13 @@ void dispose
 }
 ```
 without any supposition on which recorders or players really exist.
+
+### `record()`
+
+- If the Recorder is close, an exception is thrown.
+- If the Recorder is currently doing `open()`, &tau; will await silently the end of opening.
+- If the Recorder is already recording, &tau; will `stop()` it before anything else.
+- &tau; does not take care of the recording permission. It is the App responsibility to check or require the Recording permission. [Permission_handler](https://pub.dev/packages/permission_handler) is probably useful to do that. An exception is thrown on Android if the App does not have the recording permission.
 
 
 ---------------------------------
