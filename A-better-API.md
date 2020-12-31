@@ -27,7 +27,7 @@ It would be much more smart for the App not having to manage this inconvenient b
 Specially when the `openAudioSession()` is done during `init()` (which is very often the case).
 `init()` cannot await the completions of a Future. 
 
-In Fine (this is latin 😆 ) we (I) think that we must throw away this bad verb (`openAudioSession()`).
+In Fine (this is latin 😆 ) we (I) think that we must throw away this f***ing naughty verb (`openAudioSession()`).
 
 ---------------------------------
 
@@ -50,6 +50,11 @@ And if an App wants to create and open a Recorder, because `open()` does not ret
 ```
      myRecorder = FlutterSoundRecorder().open();
 ```
+The constructor can have an optional parameter : `logLevel`. This parameter specify
+the kind of logs the App is interested by.
+
+It is really important that this parameter is at least "Informations" before submitting
+a Problem Report to us. We really need logs to understand (and debug) your issues.
 
 ### `open()` and `close()`
 
@@ -61,6 +66,15 @@ And if an App wants to create and open a Recorder, because `open()` does not ret
      myRecorder.close();
 ```
 
+`open()` and `close()` has no parameters. As you have already understood, each opened Recorder must be closed.
+What does `open()` do is a secret and the App does not need to know that. But I will tell you the truth:
+the only purpose of `open()` is to create a new corresponding object inside iOS or Android. That's it.
+It has nothing to do with Audio Session, Audio Focus and things like that.
+
+It is safe to `close()` a Recorder in any state. The App can use it to recover a clean state,
+or to clean everything when leaving a Form.
+- `close()` will stop any recording in progress. It is not necessary to `stop()` it before.
+- `close()` on a already close Recorder is a NO-OP.
 
 
 
