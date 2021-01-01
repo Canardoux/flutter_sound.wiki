@@ -212,6 +212,11 @@ Idem V5.
 If the Recorder is not open, then `state` will be `close`. This is a new possible state.
 
 
+### `getInputDevices()`
+
+This is a static function which returns a list of the possible input devices.
+The elements of this list can be used as the source for the verb 'record()`.
+
 ---------------------------------
 
 ## TauPlayer
@@ -330,7 +335,7 @@ myPlayer.play
 );
 ```
 
-#### The input object
+#### 2. The input object
 
 This is either
 - A TauInputFile
@@ -346,7 +351,7 @@ Example
       );
 ```
 
-#### The output object
+#### 3. The output object
 
 This is the output device
 
@@ -358,7 +363,7 @@ Example :
           to: Speaker();
       );
 ```
-#### Several optional callbacks
+#### 4. Several optional callbacks
 
 - whenFinished( TauPlayer thePlayer )
 - onSkipForward( TauPlayer thePlayer )
@@ -367,12 +372,29 @@ Example :
 - onResumed( TauPlayer thePlayer )
 
 Those callbacks are very convenient, but sometimes it is more elegant to sub-class the TauPlayer class
-and override the functions : 
+and override the following functions : 
 - finished( TauPlayer thePlayer )
 - skipForward( TauPlayer thePlayer )
 - skipBackward( TauPlayer thePlayer )
 - paused( TauPlayer thePlayer )
 - resumed( TauPlayer thePlayer )
+
+5. `removeUIWhenStopped`
+
+This a boolean to specify if the UI on the lock screen must be removed when the sound is finished or when the App does a `stopPlayer()`. Most of the time this parameter must be true. It is used only for the rare cases where the App wants to control the lock screen between two playbacks. Be aware that if the UI is not removed, the button Pause/Resume, Skip Backward and Skip Forward remain active between two playbacks. If you want to disable those button, use the API verb ```nowPlaying()```.
+Remark: actually this parameter is implemented only on iOS.
+
+6.`defaultPauseResume`
+
+This a boolean value to specify if Flutter Sound must pause/resume the playback by itself when the user hit the pause/resume button. Set this parameter to *FALSE* if the App wants to manage itself the pause/resume button. If you do not specify this parameter and the `onPaused` parameter is specified then Flutter Sound will assume `FALSE`. If you do not specify this parameter and the `onPaused` parameter is not specified then Flutter Sound will assume `TRUE`.
+Remark: actually this parameter is implemented only on iOS.
+
+
+
+### `getInputDevices'
+
+This is a static function which returns a list of the possible input devices.
+The elements of this list can be used as the source for the verb `play()`
 
 
 ---------------------------------
