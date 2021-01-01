@@ -76,8 +76,6 @@ or to clean everything when leaving a Form.
 - `close()` will stop any recording in progress. It is not necessary to `stop()` it before.
 - `close()` on a already close Recorder is a NO-OP.
 
-
-
 ### `closeAllRecorders()`
 
 This verb loops on all the open Recorders and closes them.
@@ -88,12 +86,12 @@ void dispose()
 {
       TauRecorder.closeAllRecorders();
       TauPlayer.closeAllPlayers();
-      super.init();
+      super.dispose();
 }
 ```
 without any supposition on which recorders or players really exist.
 
-This procedure is a static function is one of the very few verbs which does not imply an open Recorder.
+This procedure is a static function and is one of the very few verbs which does not imply an open Recorder.
 
 ### `record()`
 
@@ -206,9 +204,11 @@ Idem V5 `pauseRecorder()`
 
 Idem V5 `resumeRecorder()`
 
-### `state`, `isRecording`, `isPaused`, `isStopped`, `getRecordingState()`
+### `state`, `isRecording`, `isPaused`, `isStopped`, `isOpen`, `getRecordingState()`
 
-Idem V5
+Idem V5.
+
+If the Recorder is not open, then `state` will be `close`. This is a new possible state.
 
 
 ---------------------------------
@@ -248,6 +248,23 @@ a Problem Report to us. We really need logs to understand (and debug) your issue
      myPlayer.close();
 ```
 
+
+### `closeAllPlayers()`
+
+This verb loops on all the open Players and closes them.
+The App can use it for example when leaving a Form
+without any supposition on which recorders or players really exist.
+
+```
+void dispose()
+{
+      TauRecorder.closeAllRecorders();
+      TauPlayer.closeAllPlayers();
+      super.dispose();
+}
+```
+
+This procedure is a static function and is one of the very few verbs which does not imply an open Player.
 
 ---------------------------------
 
