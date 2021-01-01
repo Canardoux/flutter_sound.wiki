@@ -112,7 +112,7 @@ We keep the V5 semantic for this parameter : it is still a combination of a File
 We will change that, later if it will be better to separate the two notions. Actually I think
 that the current meaning is OK.
 
-Exsmple : 
+Example : 
 ```
 TauEncoder anEncoder = OpusEncoder(bitRate: 12000, format: TFormat.ogg, quality: tQuality.high);
 myRecorder.recorder.record
@@ -162,6 +162,7 @@ Now :
 
 ```
 
+
 #### 5. The reporting intervals
 
 V5 used a specific procedure `setSubscriptionDuration()` to specify the delay between two reports.
@@ -171,9 +172,9 @@ The default is 0, which means "No reports".
 
 #### 6. The report callback
 
-In V7, we do not use Streams anymore. Using a callback is simpler : the App does not have to manage a subscriptions be sure to close it when finished. If the App really wants to use a Stream, it will feed his Stream in the callback. Very simple.
+In V7, we do not use Streams anymore. Using a callback is simpler : the App does not have to manage a subscriptions and be sure to close it when finished. If the App really wants to use a Stream, it will feed his Stream inside the callback. Very simple.
 
-If the App sub-classes the Recorder class, it can override the procedure `void report(Interval progress, Interval duration)` instead of using a callback.
+Note: If the App sub-classes the Recorder class, it can override the procedure `void report(Recorder theRecorder, Interval progress, Interval duration)` instead of using a callback.
 
 
 
@@ -190,6 +191,21 @@ Example :
           ...
     }
 ```
+
+### `stop()`
+
+Idem V5 `stopRecorder()`. This verb can be used everywhere. 
+If the Recorder is not open, or if the Recorder is not Recording or Paused it will be a NO-OP.
+It is safe to call it everywhere, for example when the App is not sure of the current Audio State and want to recover a clean reset state.
+
+### `pause()`
+
+Idem V5 `pauseRecorder()`
+
+### `resume()`
+
+Idem V5 `resumeRecorder()`
+
 
 ---------------------------------
 
