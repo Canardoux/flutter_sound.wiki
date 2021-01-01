@@ -502,3 +502,6 @@ Actually, no change is planned in this module.
 
 ## TauWidget
 
+My conviction is that this module must be completely rewritten.
+
+Unfortunately, actually I am not very motivated to do that. We will keep the current module for now, but someone must do something soon. Not me.
