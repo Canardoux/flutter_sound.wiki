@@ -363,7 +363,31 @@ Example :
           to: Speaker();
       );
 ```
-#### 4. Several optional callbacks
+
+
+#### 4. The reporting intervals
+
+V5 used a specific procedure `setSubscriptionDuration()` to specify the delay between two reports.
+It was not clear for the developer that he/she had to call this verb before starting his/her Recorder.
+It is more clean to add this parameter during starting the player.
+The default is 0, which means "No reports".
+
+#### 5. The report callback
+
+In V7, we do not use Streams anymore. Using a callback is simpler : the App does not have to manage a subscriptions and be sure to close it when finished. If the App really wants to use a Stream, it will feed his Stream inside the callback. Very simple.
+
+Note: If the App sub-classes the Player class, it can override the procedure `void report(Player thePlayer, Interval progress, Interval duration)` instead of using a callback.
+
+
+
+### `nowPlaying()`
+
+This verb correspond to the V5 function `startPlayerFromTrack()`.
+
+This verb has the same parameters as `play()` plus the following parameters : 
+
+
+#### 1. Several optional callbacks
 
 - whenFinished( TauPlayer thePlayer )
 - onSkipForward( TauPlayer thePlayer )
@@ -379,22 +403,75 @@ and override the following functions :
 - paused( TauPlayer thePlayer )
 - resumed( TauPlayer thePlayer )
 
-5. `removeUIWhenStopped`
+2. `removeUIWhenStopped`
 
 This a boolean to specify if the UI on the lock screen must be removed when the sound is finished or when the App does a `stopPlayer()`. Most of the time this parameter must be true. It is used only for the rare cases where the App wants to control the lock screen between two playbacks. Be aware that if the UI is not removed, the button Pause/Resume, Skip Backward and Skip Forward remain active between two playbacks. If you want to disable those button, use the API verb ```nowPlaying()```.
 Remark: actually this parameter is implemented only on iOS.
 
-6.`defaultPauseResume`
+3.`defaultPauseResume`
 
 This a boolean value to specify if Flutter Sound must pause/resume the playback by itself when the user hit the pause/resume button. Set this parameter to *FALSE* if the App wants to manage itself the pause/resume button. If you do not specify this parameter and the `onPaused` parameter is specified then Flutter Sound will assume `FALSE`. If you do not specify this parameter and the `onPaused` parameter is not specified then Flutter Sound will assume `TRUE`.
 Remark: actually this parameter is implemented only on iOS.
 
+Note: if the source is NULL, this verb will display the "nowPlaying" screen without starting the real player.
 
-
-### `getInputDevices'
+### `getInputDevices()'
 
 This is a static function which returns a list of the possible input devices.
 The elements of this list can be used as the source for the verb `play()`
+
+
+
+### `setUIProgressBar()`
+
+This verb is used if the App wants to control itself the Progress Bar on the lock screen. By default, this progress bar is handled automaticaly by &tau;.
+Remark `setUIProgressBar()` is implemented only on iOS.
+
+### `setIosParameters()`
+
+This is a static function which can set some iOS parameters. This function is a NO-OP on Android.
+
+Parameters : 
+
+- Category
+- Mode
+- Flags
+
+### `stop()`
+
+Idem V5 `stopPlayer()`. This verb can be used everywhere. 
+If the Player is not open, or if the Player is not Playing or Paused it will be a NO-OP.
+It is safe to call it everywhere, for example when the App is not sure of the current Audio State and want to recover a clean reset state.
+
+### `pause()`
+
+Idem V5 `pausePlayer()`
+
+### `resume()`
+
+Idem V5 `resumePlayer()`
+
+### `state`, `isPlaying`, `isPaused`, `isStopped`, `isOpen`, `getPlayingState()`
+
+Idem V5.
+
+If the Player is not open, then `state` will be `close`. This is a new possible state.
+
+
+
+
+### `seek()`
+
+Idem V5
+
+
+### `setVolume()`
+
+Idem V5
+
+### `state`, `isPlaying`, `isPaused`, `isStopped`, `getState()`
+
+
 
 
 ---------------------------------
