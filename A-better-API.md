@@ -104,11 +104,23 @@ This procedure is a static function is one of the very few verbs which does not 
 
 `record()` has five parameters : 
 
-#### 1. The Codec
+#### 1. The Encoder
+
+The encoder is now a real object and not any more the `Codec` enum.
 
 We keep the V5 semantic for this parameter : it is still a combination of a File Format and a real codec.
 We will change that, later if it will be better to separate the two notions. Actually I think
 that the current meaning is OK.
+
+Exsmple : 
+```
+TauEncoder anEncoder = OpusEncoder(bitRate: 12000, format: TFormat.ogg, quality: tQuality.high);
+myRecorder.recorder.record
+(
+     encoder: anEncoder,
+     ...
+);
+```
 
 #### 2. The input object
 
@@ -121,7 +133,7 @@ On V5, we had several parameters :
 And we certainly would had to introduce new parameters to record from WebRTC for example. It is much more clean to pass
 an object as a `record()` parameter, and create new object classes when we will want to add new possible inputs. It was not very good.
 
-Example : 
+Now : 
 ```
     myRecorder.record
     (
@@ -139,21 +151,35 @@ On V5, we had several parameters :
 
 And we would had to introduce new parameters when we will want to record to the speaker, for example. It was not OK.
 
-Example : 
+Now : 
 ```
     myRecorder.record
     (
         ...
-        to: Speaker(),
+        to: TauOutputFile(path: aPath),
         ...
     );
 
 ```
 
+#### 5. The reporting intervals
 
-#### 4. The reporting intervals
+#### 6. The report callback
 
-#### 5. The report callback
+
+### `isEncoderSupported()`
+
+This function does not exist any more.
+The Encoder constructors return NULL if the encoder is not supported.
+
+Example :  
+```
+    TauEncoder anEncoder = OpusEncoder(bitRate: 12000, format: TFormat.ogg);
+    if (anEncoder == null)
+    {
+          ...
+    }
+```
 
 ---------------------------------
 
