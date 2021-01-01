@@ -471,13 +471,34 @@ Idem V5
 
 ### `state`, `isPlaying`, `isPaused`, `isStopped`, `getState()`
 
+Idem V5.
 
+If the Player is not open, then `state` will be `close`. This is a new possible state.
+
+
+
+### `isDecoderSupported()`
+
+This function does not exist any more.
+The Decoder constructors return NULL if the decoder is not supported.
+
+Example :  
+```
+    TauDecoder aDecoder = OpusDecoder(format: TFormat.ogg);
+    if (aDecoder == null)
+    {
+          ...
+    }
+```
 
 
 ---------------------------------
 
 ## TauHelper
 
+Actually, no change is planned in this module.
+
 -----------------------------------
 
 ## TauWidget
+
