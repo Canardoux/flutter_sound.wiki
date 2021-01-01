@@ -206,6 +206,10 @@ Idem V5 `pauseRecorder()`
 
 Idem V5 `resumeRecorder()`
 
+### `state`, `isRecording`, `isPaused`, `isStopped`, `getRecordingState()`
+
+Idem V5
+
 
 ---------------------------------
 
