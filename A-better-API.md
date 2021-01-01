@@ -98,6 +98,7 @@ This procedure is a static function and is one of the very few verbs which does 
 - If the Recorder is close, an exception is thrown.
 - If the Recorder is currently doing `open()`, &tau; will await silently the end of opening.
 - If the Recorder is already recording, &tau; will `stop()` it before anything else.
+- On iOS, if the current Session Mode is not `Play and Record`, the Session Mode is silently changed. It will be restored during `stop()`.
 - &tau; does not take care of the recording permission. It is the App responsibility to check or require the Recording permission. [Permission_handler](https://pub.dev/packages/permission_handler) is probably useful to do that. An exception is thrown on Android if the App does not have the recording permission. 
 
 `record()` parameters : 
@@ -238,6 +239,21 @@ the kind of logs the App is interested by.
 It is really important that this parameter is at least "Informations" before submitting
 a Problem Report to us. We really need logs to understand (and debug) your issues.
 
+### `setAudioFocus()`
+
+`setAudioFocus()` is a static function. This verb apply to all the players currently open
+or which will be further open.
+
+Most of the time, this procedure will be called just before the first `TauPlayer.open()`
+to get the focus, and when the last Player is closed to abandon it.
+
+`setAudioFocus has just one parameter, specifying if the App wants to get or to abandoned the focus.
+If it want to acquire the Focus, this parameter specify what to do with others App : 
+- Stop them
+- Duck them
+- Play over them
+
+
 ### `open()` and `close()`
 
 `open()` returns the Recorder itself. So, it is convenient for the App to do cascading : 
@@ -247,6 +263,27 @@ a Problem Report to us. We really need logs to understand (and debug) your issue
      ...
      myPlayer.close();
 ```
+
+- `open()` has an optional parameter specifying what to do with the focus
+   - Acquire it and stop others
+   - Acquire it and duck others
+   - Acquire it and play with others
+   - Do not acquire the focus
+
+- `open()` has an optional parameter : `nowPlaying`. It is a boolean specifying if &tau; 
+can show something on the lock screen or on the notification screen when starting the Player.
+
+
+`close()` have no parameters. 
+As you have already understood, each opened Recorder must be closed.
+
+If the App does not acquire the Audio Focus, the Audio Focus will be automatically acquire with default values
+and will be abandoned when the last open Player will `close()`.
+
+It is safe to `close()` a Recorder in any state. The App can use it to recover a clean state,
+or to clean everything when leaving a Form.
+- `close()` will stop any recording in progress. It is not necessary to `stop()` it before.
+- `close()` on a already close Recorder is a NO-OP.
 
 
 ### `closeAllPlayers()`
