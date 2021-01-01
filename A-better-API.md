@@ -66,7 +66,7 @@ a Problem Report to us. We really need logs to understand (and debug) your issue
      myRecorder.close();
 ```
 
-`open()` and `close()` has no parameters. As you have already understood, each opened Recorder must be closed.
+`open()` and `close()` have no parameters. As you have already understood, each opened Recorder must be closed.
 What does `open()` do is a secret and the App does not need to know that. But I will tell you the truth:
 the only purpose of `open()` is to create a new corresponding object inside iOS or Android. That's it.
 It has nothing to do with Audio Session, Audio Focus and things like that.
@@ -102,7 +102,7 @@ This procedure is a static function is one of the very few verbs which does not 
 - If the Recorder is already recording, &tau; will `stop()` it before anything else.
 - &tau; does not take care of the recording permission. It is the App responsibility to check or require the Recording permission. [Permission_handler](https://pub.dev/packages/permission_handler) is probably useful to do that. An exception is thrown on Android if the App does not have the recording permission. 
 
-`record()` has five parameters : 
+`record()` parameters : 
 
 #### 1. The Encoder
 
@@ -131,7 +131,7 @@ On V5, we had several parameters :
 - numChannels
 
 And we certainly would had to introduce new parameters to record from WebRTC for example. It is much more clean to pass
-an object as a `record()` parameter, and create new object classes when we will want to add new possible inputs. It was not very good.
+an object as a `record()` parameter, and create new object classes when we will want to add new possible inputs. It better now.
 
 Now : 
 ```
@@ -164,7 +164,17 @@ Now :
 
 #### 5. The reporting intervals
 
+V5 used a specific procedure `setSubscriptionDuration()` to specify the delay between two reports.
+It was not clear for the developer that he/she had to call this verb before starting his/her Recorder.
+It is more clean to add this parameter during starting the recorder.
+The default is 0, which means "No reports".
+
 #### 6. The report callback
+
+In V7, we do not use Streams anymore. Using a callback is simpler : the App does not have to manage a subscriptions be sure to close it when finished. If the App really wants to use a Stream, it will feed his Stream in the callback. Very simple.
+
+If the App sub-classes the Recorder class, it can override the procedure `void report(Interval progress, Interval duration)` instead of using a callback.
+
 
 
 ### `isEncoderSupported()`
