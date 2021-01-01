@@ -24,10 +24,10 @@ A third, minor point, with `openAudioSession()` is that this verb returns a Futu
 The application **must not** do anything with his Player or Recorder until this Future is completed.
 Almost **ALL** the App will have to insert some code to handle that.
 It would be much more smart for the App not having to manage this inconvenient behavior.
-Specially when the `openAudioSession()` is done during `initState()` (which is very often the case).
-`initState()` cannot await the completions of a Future. 
+Specially when the `openAudioSession()` is done during `initState()` (which is very often the case),
+because `initState()` cannot await the completion of a Future. 
 
-In Fine (this is latin 😆 ) we (I) think that we must throw away this f***ing naughty verb (`openAudioSession()`).
+In Fine (this is latin 😆 ) I think that we must throw away this f***ing naughty verb : `openAudioSession()`.
 
 ---------------------------------
 
@@ -378,6 +378,9 @@ In V7, we do not use Streams anymore. Using a callback is simpler : the App does
 
 Note: If the App sub-classes the Player class, it can override the procedure `void report(Player thePlayer, Interval progress, Interval duration)` instead of using a callback.
 
+#### 6. Seek To
+
+An optional parameter which specify an Interval offset before starting to play.
 
 
 ### `nowPlaying()`
