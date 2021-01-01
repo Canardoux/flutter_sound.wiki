@@ -303,6 +303,78 @@ void dispose()
 
 This procedure is a static function and is one of the very few verbs which does not imply an open Player.
 
+
+### `play()`
+
+- If the Player is close, an exception is thrown.
+- If the Player is currently doing `open()`, &tau; will await silently the end of opening.
+- If the Player is already playing, &tau; will `stop()` it before anything else.
+- If the Audio Focus does not have been acquired, it will be silently acquired. Then it will be released during `stop()` of the last Player.
+
+`play()` returns a Duration Future, which is the record duration (or NULL if the duration cannot be determined).
+
+`play()` parameters : 
+
+#### 1. The Decoder
+
+The Decoder is an object and not  anymore a `Codec` enum.
+Very often, the codec: parameter is not useful. Flutter Sound will adapt itself depending on the real format of the file provided. But this parameter is necessary when Flutter Sound must do format conversion (for example to play opusOGG on iOS).
+
+Example : 
+```
+TauDecoder aDecoder = OpusDecoder(format: TFormat.ogg);
+myPlayer.play
+(
+     decoder: aDecoder,
+     ...
+);
+```
+
+#### The input object
+
+This is either
+- A TauInputFile
+- A TauInputStream
+- A TauInputBuffer
+
+Example
+```
+      myPlayer.play
+      (
+            from: TauInputFile(aPath);
+            ...
+      );
+```
+
+#### The output object
+
+This is the output device
+
+Example : 
+```
+      myPlayer.play
+      (
+          ...
+          to: Speaker();
+      );
+```
+#### Several optional callbacks
+
+- whenFinished( TauPlayer thePlayer )
+- onSkipForward( TauPlayer thePlayer )
+- onSkipBackward( TauPlayer thePlayer )
+- onPaused( TauPlayer thePlayer )
+- onResumed( TauPlayer thePlayer )
+
+Those callbacks are very convenient, but sometimes it is more elegant to sub-class the TauPlayer class
+and override the functions : 
+- finished( TauPlayer thePlayer )
+- skipForward( TauPlayer thePlayer )
+- skipBackward( TauPlayer thePlayer )
+- paused( TauPlayer thePlayer )
+- resumed( TauPlayer thePlayer )
+
+
 ---------------------------------
 
 ## TauHelper
