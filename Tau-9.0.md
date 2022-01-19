@@ -1,8 +1,8 @@
-# Some ideas about Tau-9.0
+# Tau-9.0 roadmap
 
 Actually the roadmap is to fork Flutter Sound 8.x to a new branch : Tau 9.0.
 
-This new branch have several changes compared to Flutter Sound 8.x : 
+This new branch has several changes compared to Flutter Sound 8.x : 
 
 - The license is changed from MPL to GPL3.0
 - The API has been completely rewritten so that it will be easier to had new functionalities (notably the support of Audio Graphs)
@@ -12,7 +12,7 @@ This new branch have several changes compared to Flutter Sound 8.x :
 - Compatibility with Just Audio Service
 - The UI widgets are rewritten
 - Added support to play audio files from assets.
-- Play a remote file downloads the file asynchronously
+- We download remote files asynchronously when we want to play them
 - Remove everything about the `WithUI` flag, the `playFromTrack()` procedure, the `nowPlaying()` API. We will use Just Audio Service instead
 - Remove everything about Audio Session. We will use Just Audio Session instead
 - Several minor changes ...
@@ -25,7 +25,9 @@ I have now some doubts about this roadmap :
 - I am not completely happy with the new API. 
 - The project to add the support of Audio Graphs inside an already complicated library is probably not a good idea. We should develop a new plugin instead
 
-We have now an important decision to take. This decision will impact deeply the future of Flutter Sound
+We have now an important decision to take. 
+
+**This decision will impact deeply the future of Flutter Sound**
 
 ## 1. We can continue on this roadmap
 
@@ -42,7 +44,15 @@ With this choice we will have in final 3 projects to maintain :
 
 ## 3. We can abandon Tau-Sound 9.0 and release instead a Flutter-Sound 9.0 version
 
-Tau Sound 9.0 will be abandoned. 
-We will backport to Flutter Sound 9.0 several of the things which has been developed in the Tau Sound 9.0 beta version.
-We will keep the current API
-We will keep the current license
+- Tau Sound 9.0 will be abandoned. 
+- We will backport to Flutter Sound 9.0 several of the things which has been developed in the Tau Sound 9.0 beta version.
+- We will keep the current API
+- We will keep the current license MPL
+
+-----
+
+## I submit here a vote to decide this choice collegially
+
+My own vote is (3). 
+
+I do not like (1) at all because I have new terrific ideas for a new plugin (I will write a draft for this project soon).
