@@ -35,12 +35,9 @@ We can continue to develop Tau Sound 9.0, and continue to add new functionalitie
 
 ## 2. We can release the final Tau Sound 9.0 and start a new project
 
-This new project will be completely separated from Flutter-Sound/Tau-Sound, with new specifications, new documentation, new sources, ...
+Tau Sound 9.0 will be the final and only release of this branch.
 
-With this choice we will have in final 3 projects to maintain : 
-- Flutter Sound 8.x
-- Tau Sound 9.0
-- The new plugin 
+The new project will be completely separated from Flutter-Sound/Tau-Sound, with new specifications, new documentation, new sources, ...
 
 ## 3. We can abandon Tau-Sound 9.0 and release instead a Flutter-Sound 9.0 version
 
