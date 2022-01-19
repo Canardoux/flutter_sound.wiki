@@ -21,7 +21,7 @@ Tau Sound 9.0 is not yet released and is still in beta-state.
 
 I have now some doubts about this roadmap : 
 - Changing the license is perhaps not a good idea. Many Flutter Sound users will never switch to a GPL plugin.
-- Maintaining two branches is probably to much work because we are not enough contributors
+- Maintaining two branches is probably too much work because we are not enough contributors
 - I am not completely happy with the new API. 
 - The project to add the support of Audio Graphs inside an already complicated library is probably not a good idea. We should develop a new plugin instead
 
