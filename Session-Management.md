@@ -22,5 +22,5 @@ We must decide :
 We must vote.
 My own vote is (2) : keep the current code.
 
-This choice is because I am not 100% sure that everybody will have some backward compatibility.
+This choice is because I am not 100% sure that everybody will not have some backward compatibility.
 Actually we have no Problem Report on this subject. So better not to change anything
