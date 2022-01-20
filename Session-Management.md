@@ -11,7 +11,7 @@ Because of the iOS limitations, the only correct solution is to manage the Audio
 But there is a problem : 
 If we remove from Flutter Sound everything about session management, then the `startPlayer()` verb will not be able to play on the speaker if the App did not use (Just)Audio Session before, for setting the correct flags inside the iOS session
 
-This means that **almost all App** will have to depend on (Just)Audio Session plugin and will not have to add some calls to it.
+This means that **almost all App** will have to depend on (Just)Audio Session plugin and will have to add some calls to it.
 
 We must decide : 
 - (1) - We remove completely the Audio Session management from Flutter Sound
