@@ -53,3 +53,10 @@ The new project will be completely separated from Flutter-Sound/Tau-Sound, with 
 My own vote is (3). 
 
 I do not like (1) at all because I have new terrific ideas for a new plugin (I will write a draft for this project soon).
+
+----
+
+# The vote is close
+
+Three contributors voted.
+The result is (3) by unanimity.
